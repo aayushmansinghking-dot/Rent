@@ -1,468 +1,251 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>JP Residency Guest Registration</title>
+<meta charset="UTF-8">
+<title>AAYUSHMAAN | Secure Archive</title>
+
 <style>
-  :root{
-    --primary:#ffffff;
-    --btn:#00d084;
-    --btn-hover:#00b372;
-  }
-  body{
-    margin:0; font-family: Arial, Helvetica, sans-serif; color:#fff;
-    /* New darker multi-color gradient background */
-    background: linear-gradient(135deg, #0f2027 0%, #203a43 40%, #2c5364 100%);
-    min-height:100vh;
-  }
-  h1{ text-align:center; font-weight:800; margin:18px 10px; }
-  .container{ max-width:1100px; margin:0 auto; padding:16px;}
-  .page{ display:none; }
-  .active{ display:block; }
-  form, .card{
-    background: rgba(0,0,0,0.55);
-    border:1px solid rgba(255,255,255,0.12);
-    border-radius:14px; padding:18px; box-shadow:0 8px 22px rgba(0,0,0,0.25);
-  }
-  fieldset{ border:1px solid rgba(255,255,255,0.18); border-radius:12px; margin:14px 0; padding:12px;}
-  legend{ padding:0 8px; font-weight:700; }
-  label{ display:block; margin-top:10px; font-weight:600;}
-  input, select, textarea{
-    width:100%; padding:10px; margin-top:6px; border-radius:8px; border:none;
-    background:#f7f7f7; color:#000;
-  }
-  textarea{ min-height:80px; }
-  button{
-    background:var(--btn); color:#000; font-weight:800; border:none; border-radius:9px;
-    padding:11px 16px; cursor:pointer; margin-top:14px;
-  }
-  button:hover{ background:var(--btn-hover); }
-  .row{ display:grid; grid-template-columns: 1fr; gap:14px;}
-  @media (min-width: 720px){ .row-2{ grid-template-columns: 1fr 1fr; } .row-3{ grid-template-columns: 1fr 1fr 1fr; } }
-  table{ width:100%; border-collapse:collapse; margin-top:16px; background:#fff; color:#000; }
-  th, td{ border:1px solid #ddd; padding:8px; text-align:center; }
-  .muted{ opacity:0.85; }
-  .img-thumb{ max-width:220px; border-radius:8px; margin-top:8px; }
-  .stack{ display:flex; gap:10px; flex-wrap:wrap; }
-  .space{ height:12px; }
-  .hidden{ display:none; }
-  .notice{ font-style:italic; opacity:0.9; }
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body{
+    background: linear-gradient(120deg,#05060f,#0b0f24,#05060f);
+    color:#e0f7ff;
+    overflow:hidden;
+}
+
+/* ---------- PAGES ---------- */
+.page{
+    width:100vw;
+    height:100vh;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+.page.active{
+    display:flex;
+}
+
+/* ---------- FIRST BUTTON ---------- */
+.start-btn{
+    width:340px;
+    height:190px;
+    border-radius:18px;
+    border:1px solid #00eaff;
+    box-shadow:0 0 35px rgba(0,234,255,0.6);
+    overflow:hidden;
+    cursor:pointer;
+    transition:0.3s ease;
+    background:black;
+}
+.start-btn:hover{
+    box-shadow:0 0 70px rgba(0,234,255,0.9);
+    transform:scale(1.04);
+}
+.start-btn video{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* ---------- VIDEO PAGE ---------- */
+.video-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:28px;
+    width:90%;
+}
+
+.video-card{
+    background:#070b1e;
+    border-radius:14px;
+    border:1px solid #00eaff;
+    box-shadow:0 0 25px rgba(0,234,255,0.4);
+    cursor:pointer;
+    transition:0.3s;
+}
+.video-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 0 45px rgba(0,234,255,0.8);
+}
+.video-card video{
+    width:100%;
+    border-radius:14px 14px 0 0;
+}
+.video-title{
+    padding:12px;
+    text-align:center;
+    font-weight:600;
+    letter-spacing:1px;
+}
+
+/* ---------- WARNING ---------- */
+#warning{
+    position:fixed;
+    inset:0;
+    background:#b30000;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:1000;
+    animation:pulse 0.25s infinite;
+}
+@keyframes pulse{
+    0%{opacity:1;}
+    50%{opacity:0.85;}
+    100%{opacity:1;}
+}
+#warning h1{
+    color:white;
+    font-size:2.8rem;
+    letter-spacing:2px;
+    text-shadow:0 0 25px black;
+}
+
+/* ---------- PASSWORD ---------- */
+.password-box{
+    margin-top:25px;
+    background:#020202;
+    padding:22px;
+    border-radius:12px;
+    border:1px solid white;
+    box-shadow:0 0 25px rgba(0,0,0,0.7);
+}
+.password-box input{
+    width:260px;
+    padding:10px;
+    background:black;
+    color:white;
+    border:1px solid white;
+    outline:none;
+}
+.password-box button{
+    margin-left:10px;
+    padding:10px 20px;
+    background:white;
+    color:black;
+    border:none;
+    cursor:pointer;
+    font-weight:600;
+}
+#error{
+    margin-top:14px;
+    font-weight:bold;
+    color:white;
+}
 </style>
 </head>
+
 <body>
-  <div class="container">
-    <h1>JP RESIDENCY GUEST REGISTRATION AND BOOKING FORM</h1>
 
-    <!-- Home -->
-    <div id="homePage" class="page active card">
-      <div class="stack">
-        <button onclick="showPage('newRegistration')">New Registration</button>
-        <button onclick="showPage('alreadyRegistered')">Already Registered</button>
-        <button onclick="showPage('ownerLogin')">Owner Login</button>
-      </div>
-      <p class="notice">Note: Owner password is confidential (not displayed on this page).</p>
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+    <h1 style="margin-bottom:30px;letter-spacing:4px;">SECURE ACCESS</h1>
+
+    <div class="start-btn" onclick="enterArchive()">
+        <video autoplay muted loop>
+            <source src="video.mp4" type="video/mp4">
+        </video>
     </div>
 
-    <!-- New Registration -->
-    <div id="newRegistration" class="page">
-      <form id="registrationForm" onsubmit="return false;">
-        <h2>New Registration</h2>
+    <p style="margin-top:15px;opacity:0.7;">Click to continue</p>
+</div>
 
-        <fieldset>
-          <legend>Personal Information</legend>
-          <div class="row row-2">
-            <label>Full Name
-              <input type="text" id="fullName" placeholder="Enter full name" required/>
-            </label>
-            <label>Gender
-              <select id="gender">
-                <option>Male</option><option>Female</option><option>Other</option>
-              </select>
-            </label>
-          </div>
-          <div class="row row-2">
-            <label>Mobile Number
-              <input type="text" id="phone" placeholder="Enter mobile number"/>
-            </label>
-            <label>Email ID
-              <input type="text" id="email" placeholder="Enter email"/>
-            </label>
-          </div>
-          <label>Address
-            <textarea id="address" placeholder="Complete address"></textarea>
-          </label>
-          <div class="row row-2">
-            <label>ID Type
-              <select id="idType">
-                <option>Aadhar Card</option><option>PAN Card</option>
-                <option>Passport</option><option>Driving Licence</option>
-              </select>
-            </label>
-            <label>ID Number
-              <input type="text" id="idNumber" placeholder="Enter ID number"/>
-            </label>
-          </div>
-        </fieldset>
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+    <h1 style="margin-bottom:40px;letter-spacing:3px;">
+        AAYUSHMAAN VIDEO ARCHIVE
+    </h1>
 
-        <fieldset>
-          <legend>Room Details</legend>
-          <div class="row row-2">
-            <label>Date of Living
-              <input type="date" id="dateOfLiving"/>
-            </label>
-            <label>Number of Guests
-              <select id="guests">
-                <option>1</option><option>2</option><option>3</option><option>4</option>
-              </select>
-            </label>
-          </div>
-        </fieldset>
+    <div class="video-grid">
 
-        <fieldset>
-          <legend>Payment Details</legend>
-          <div class="row row-3">
-            <label>Room Rent per Month (₹)
-              <input type="text" id="rent" placeholder="e.g., 8000"/>
-            </label>
-            <label>Advance Paid (₹)
-              <input type="text" id="advance" placeholder="e.g., 4000"/>
-            </label>
-            <label>Previous Electric Meter Reading
-              <input type="text" id="meter" placeholder="Enter previous reading"/>
-            </label>
-          </div>
-        </fieldset>
+        <div class="video-card" onclick="showWarning()">
+            <video autoplay muted loop>
+                <source src="fake1.mp4" type="video/mp4">
+            </video>
+            <div class="video-title">ANSH WITH AYUSHMAN</div>
+        </div>
 
-        <fieldset>
-          <legend>Uploads</legend>
-          <div class="row row-2">
-            <label>Upload Aadhaar Image (required)
-              <input type="file" id="aadhaarUpload" accept="image/*" required/>
-            </label>
-            <label>Upload Signature Image (required)
-              <input type="file" id="signatureUpload" accept="image/*" required/>
-            </label>
-          </div>
-        </fieldset>
+        <div class="video-card" onclick="showWarning()">
+            <video autoplay muted loop>
+                <source src="fake2.mp4" type="video/mp4">
+            </video>
+            <div class="video-title">ANSH WITH PIYUSH ON ROAD</div>
+        </div>
 
-        <div id="submitStatus" class="muted"></div>
-        <button id="submitBtn" onclick="submitRegistration()">Submit Details</button>
-        <button type="button" onclick="showPage('homePage')">Back</button>
-      </form>
+        <div class="video-card" onclick="showWarning()">
+            <video autoplay muted loop>
+                <source src="fake3.mp4" type="video/mp4">
+            </video>
+            <div class="video-title">ANSH WITH PIYUSH AT HOUSE</div>
+        </div>
+
+    </div>
+</div>
+
+<!-- WARNING SCREEN -->
+<div id="warning">
+    <h1>PERMISSION NEEDED BY AAYUSHMAAN</h1>
+
+    <div class="password-box">
+        <input type="password" placeholder="ENTER PASSWORD">
+        <button onclick="wrongPass()">ENTER</button>
+        <div id="error"></div>
     </div>
 
-    <!-- Registration Confirmation -->
-    <div id="registrationConfirm" class="page card">
-      <h2 id="welcomeMessage"></h2>
-      <p>Your Registration Number: <strong id="regNumber"></strong></p>
-      <label>Create 4-digit Password
-        <input type="password" id="setPassword" maxlength="4" placeholder="e.g., 1234"/>
-      </label>
-      <div class="space"></div>
-      <button onclick="saveRegistration()">Save Password</button>
-      <button class="hidden" id="waBtn" onclick="sendToOwner()">Send Details to Owner (WhatsApp)</button>
-      <button onclick="showPage('homePage')">Finish</button>
-      <p class="muted">Note: Password is confidential and is NOT sent to the owner.</p>
-    </div>
+    <audio id="beep">
+        <source src="beep.mp3" type="audio/mpeg">
+    </audio>
+</div>
 
-    <!-- Already Registered -->
-    <div id="alreadyRegistered" class="page card">
-      <h2>Already Registered</h2>
-      <label>Registration Number
-        <input type="text" id="loginReg" placeholder="4-digit reg no."/>
-      </label>
-      <label>Password
-        <input type="password" id="loginPass" placeholder="User password or owner password"/>
-      </label>
-      <div class="stack">
-        <button onclick="loginUser()">Login</button>
-        <button onclick="showPage('homePage')">Back</button>
-      </div>
+<script>
+/* ENTRY VOICE */
+function enterArchive(){
+    const msg = new SpeechSynthesisUtterance(
+        "Aayushmaan Singh welcomes you."
+    );
+    msg.rate = 0.95;
+    msg.pitch = 1;
+    msg.volume = 1;
+    speechSynthesis.speak(msg);
 
-      <div id="dashboard" class="hidden">
-        <h3>User Details</h3>
-        <div id="userDetails"></div>
+    setTimeout(()=>{
+        document.getElementById("page1").classList.remove("active");
+        document.getElementById("page2").classList.add("active");
+    },2200);
+}
 
-        <h3>Monthly Payments</h3>
-        <table id="paymentsTable">
-          <thead><tr><th>Month</th><th>Rent</th><th>Status</th></tr></thead>
-          <tbody></tbody>
-        </table>
-        <button id="updateBtn" class="hidden" onclick="updatePayments()">Update Changes</button>
-      </div>
-    </div>
+/* WARNING + VOICE */
+function showWarning(){
+    const w = document.getElementById("warning");
+    const b = document.getElementById("beep");
 
-    <!-- Owner Login -->
-    <div id="ownerLogin" class="page card">
-      <h2>Owner Login</h2>
-      <label>Password
-        <input type="password" id="ownerPass" placeholder="Enter owner password"/>
-      </label>
-      <div class="stack">
-        <button onclick="ownerLogin()">Login</button>
-        <button onclick="showPage('homePage')">Back</button>
-      </div>
+    w.style.display = "flex";
+    b.play();
 
-      <div id="allUsers" class="hidden">
-        <h3>All Users</h3>
-        <div id="allUsersList"></div>
-      </div>
-    </div>
-  </div>
+    const warnVoice = new SpeechSynthesisUtterance(
+        "Permission needed by Aayushmaan."
+    );
+    warnVoice.rate = 0.9;
+    warnVoice.pitch = 0.9;
+    speechSynthesis.speak(warnVoice);
 
-  <!-- Firebase / App Logic -->
-  <script type="module">
-    // Firebase v9 modular SDK
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, set, get, child, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-    import { getStorage, ref as sRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+    setTimeout(()=>{
+        b.pause();
+        b.currentTime = 0;
+    },2000);
+}
 
-    // Your Firebase project (jp-residency-7c40a)
-    const firebaseConfig = {
-      apiKey: "AIzaSyB-e_jlc5bQHfoGZj75oHh-3Pf6YfP4dl4",
-      authDomain: "jp-residency-7c40a.firebaseapp.com",
-      databaseURL: "https://jp-residency-7c40a-default-rtdb.firebaseio.com",
-      projectId: "jp-residency-7c40a",
-      storageBucket: "jp-residency-7c40a.appspot.com",
-      messagingSenderId: "509355957860",
-      appId: "1:509355957860:web:aa4b3353966dd39f62c971"
-    };
+function wrongPass(){
+    document.getElementById("error").innerText = "INCORRECT PASSWORD";
+}
+</script>
 
-    const app = initializeApp(firebaseConfig);
-    const db = getDatabase(app);
-    const storage = getStorage(app);
-
-    // App State
-    let currentReg = null; // string
-    let currentUserData = null; // object
-    let isOwnerView = false;
-
-    // ---------- Utilities ----------
-    function yearMonths(){
-      const y = new Date().getFullYear();
-      return [
-        `January ${y}`,`February ${y}`,`March ${y}`,`April ${y}`,`May ${y}`,`June ${y}`,
-        `July ${y}`,`August ${y}`,`September ${y}`,`October ${y}`,`November ${y}`,`December ${y}`
-      ];
-    }
-
-    function showPage(id){
-      document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-    }
-    window.showPage = showPage; // expose for buttons
-
-    // Ensure a unique 4-digit registration number
-    async function generateUniqueRegNo(){
-      while(true){
-        const reg = (Math.floor(1000 + Math.random()*9000)).toString();
-        const snap = await get(child(ref(db), 'users/'+reg));
-        if(!snap.exists()) return reg;
-      }
-    }
-
-    // ---------- New Registration ----------
-    async function submitRegistration(){
-      const statusEl = document.getElementById('submitStatus');
-      const btn = document.getElementById('submitBtn');
-
-      try{
-        btn.disabled = true; statusEl.textContent = "Submitting… Please wait.";
-
-        // Collect inputs
-        const fullName = (document.getElementById('fullName').value || '').toUpperCase();
-        const gender   = document.getElementById('gender').value;
-        const phone    = document.getElementById('phone').value || '';
-        const email    = document.getElementById('email').value || '';
-        const address  = (document.getElementById('address').value || '').toUpperCase();
-        const idType   = document.getElementById('idType').value;
-        const idNumber = (document.getElementById('idNumber').value || '').toUpperCase();
-        const dateOfLiving = document.getElementById('dateOfLiving').value || '';
-        const guests   = document.getElementById('guests').value;
-        const rent     = document.getElementById('rent').value || '';
-        const advance  = document.getElementById('advance').value || '';
-        const meter    = document.getElementById('meter').value || '';
-
-        const aadhaarFile   = document.getElementById('aadhaarUpload').files[0];
-        const signatureFile = document.getElementById('signatureUpload').files[0];
-        if(!aadhaarFile || !signatureFile){
-          alert("Please upload Aadhaar and Signature images.");
-          btn.disabled = false; statusEl.textContent = "";
-          return;
-        }
-
-        const regNum = await generateUniqueRegNo();
-        currentReg = regNum;
-
-        // Upload files
-        const aadRef = sRef(storage, `users/${regNum}/aadhaar`);
-        const sigRef = sRef(storage, `users/${regNum}/signature`);
-        await uploadBytes(aadRef, aadhaarFile);
-        await uploadBytes(sigRef, signatureFile);
-        const aadhaarURL = await getDownloadURL(aadRef);
-        const signatureURL = await getDownloadURL(sigRef);
-
-        // Default payments: Pending for all months
-        const paymentsStatus = Array(12).fill("Pending");
-
-        // Save to DB (without password yet)
-        await set(ref(db, 'users/'+regNum), {
-          fullName, gender, phone, email, address, idType, idNumber,
-          dateOfLiving, guests, rent, advance, meter,
-          aadhaarURL, signatureURL, paymentsStatus
-        });
-
-        // Move to confirmation
-        document.getElementById('welcomeMessage').textContent = `WELCOME MR. ${fullName} TO JP RESIDENCY`;
-        document.getElementById('regNumber').textContent = regNum;
-        statusEl.textContent = "";
-        showPage('registrationConfirm');
-
-      }catch(err){
-        console.error(err);
-        alert("Something went wrong while submitting. Please try again.");
-      }finally{
-        btn.disabled = false;
-      }
-    }
-    window.submitRegistration = submitRegistration;
-
-    async function saveRegistration(){
-      const pwd = (document.getElementById('setPassword').value || '').trim();
-      if(!currentReg){ alert("No registration in progress."); return; }
-      if(!pwd){ alert("Please set a password."); return; }
-
-      await update(ref(db, 'users/'+currentReg), { password: pwd });
-
-      // reveal WhatsApp button (to send details without password)
-      document.getElementById('waBtn').classList.remove('hidden');
-
-      alert("Password saved successfully!");
-    }
-    window.saveRegistration = saveRegistration;
-
-    function sendToOwner(){
-      if(!currentReg || !document.getElementById('regNumber').textContent){ return; }
-      const reg = currentReg;
-      // Construct brief message with details EXCLUDING password
-      const msg = `JP RESIDENCY - NEW REGISTRATION%0AReg No: ${reg}%0A`+
-                  `Name: ${document.getElementById('welcomeMessage').textContent.replace('WELCOME MR. ', '').replace(' TO JP RESIDENCY','')}`;
-      // Owner WhatsApp
-      const wa = `https://wa.me/9942823314?text=${msg}`;
-      window.open(wa,'_blank');
-    }
-    window.sendToOwner = sendToOwner;
-
-    // ---------- Login (User or Owner Override) ----------
-    async function loginUser(){
-      const reg = (document.getElementById('loginReg').value || '').trim();
-      const pass = (document.getElementById('loginPass').value || '').trim();
-      if(!reg || !pass){ alert("Please enter registration number and password."); return; }
-
-      const snap = await get(child(ref(db), 'users/'+reg));
-      if(!snap.exists()){ alert("Registration not found"); return; }
-
-      const data = snap.val();
-      currentReg = reg;
-      currentUserData = data;
-
-      if(pass === data.password){ // user view
-        isOwnerView = false;
-        renderDashboard(data, false);
-      }else if(pass === 'AMS'){   // owner overriding a single reg
-        isOwnerView = true;
-        renderDashboard(data, true);
-      }else{
-        alert("Incorrect password");
-      }
-    }
-    window.loginUser = loginUser;
-
-    // ---------- Owner Login (All Users) ----------
-    async function ownerLogin(){
-      const pass = (document.getElementById('ownerPass').value || '').trim();
-      if(pass !== 'AMS'){ alert("Incorrect owner password"); return; }
-
-      const listDiv = document.getElementById('allUsersList');
-      listDiv.innerHTML = "";
-      const usersSnap = await get(child(ref(db), 'users'));
-      if(!usersSnap.exists()){
-        listDiv.innerHTML = "<p>No users found yet.</p>";
-      }else{
-        const users = usersSnap.val();
-        Object.keys(users).sort().forEach(reg=>{
-          const u = users[reg];
-          const card = document.createElement('div');
-          card.className = "card";
-          card.style.marginBottom = "10px";
-          card.innerHTML = `
-            <strong>Reg No:</strong> ${reg} &nbsp; | &nbsp; <strong>Name:</strong> ${u.fullName}
-            <div class="space"></div>
-            <button>View / Edit</button>
-          `;
-          card.querySelector('button').onclick = async ()=>{
-            currentReg = reg; currentUserData = u; isOwnerView = true;
-            renderDashboard(u, true);
-            showPage('alreadyRegistered'); // reuse dashboard section
-          };
-          listDiv.appendChild(card);
-        });
-      }
-      document.getElementById('allUsers').classList.remove('hidden');
-    }
-    window.ownerLogin = ownerLogin;
-
-    // ---------- Dashboard Rendering ----------
-    function renderDashboard(data, ownerMode){
-      // Details (block letters for name / address / id)
-      const detailsDiv = document.getElementById('userDetails');
-      detailsDiv.innerHTML = `
-        <p><strong>Full Name:</strong> ${String(data.fullName || '').toUpperCase()}</p>
-        <p><strong>Gender:</strong> ${data.gender || ''}</p>
-        <p><strong>Mobile:</strong> ${data.phone || ''}</p>
-        <p><strong>Email:</strong> ${data.email || ''}</p>
-        <p><strong>Address:</strong> ${String(data.address || '').toUpperCase()}</p>
-        <p><strong>ID Type:</strong> ${data.idType || ''}</p>
-        <p><strong>ID Number:</strong> ${String(data.idNumber || '').toUpperCase()}</p>
-        <p><strong>Date of Living:</strong> ${data.dateOfLiving || ''}</p>
-        <p><strong>No. of Guests:</strong> ${data.guests || ''}</p>
-        <p><strong>Rent per Month:</strong> ${data.rent || ''}</p>
-        <p><strong>Advance Paid:</strong> ${data.advance || ''}</p>
-        <p><strong>Previous Meter Reading:</strong> ${data.meter || ''}</p>
-        <p><strong>Aadhaar Image:</strong><br>${data.aadhaarURL ? `<img class="img-thumb" src="${data.aadhaarURL}" alt="Aadhaar">` : 'Not uploaded'}</p>
-        <p><strong>Signature Image:</strong><br>${data.signatureURL ? `<img class="img-thumb" src="${data.signatureURL}" alt="Signature">` : 'Not uploaded'}</p>
-      `;
-
-      // Payments table
-      const months = yearMonths();
-      const tbody = document.querySelector('#paymentsTable tbody');
-      tbody.innerHTML = '';
-      const statuses = Array.isArray(data.paymentsStatus) ? data.paymentsStatus : Array(12).fill('Pending');
-      months.forEach((m, i)=>{
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td>${m}</td>
-          <td>${data.rent || ''}</td>
-          <td contenteditable="${ownerMode}">${statuses[i] || 'Pending'}</td>
-        `;
-        tbody.appendChild(tr);
-      });
-
-      document.getElementById('updateBtn').classList.toggle('hidden', !ownerMode);
-      document.getElementById('dashboard').classList.remove('hidden');
-    }
-
-    // Save owner edits of payment statuses
-    async function updatePayments(){
-      const rows = Array.from(document.querySelectorAll('#paymentsTable tbody tr'));
-      const paymentStatus = rows.map(r => (r.cells[2].innerText || 'Pending').trim());
-      if(!currentReg){ alert("No user selected."); return; }
-      await update(ref(db, 'users/'+currentReg), { paymentsStatus: paymentStatus });
-      alert("Changes updated and saved for this user.");
-    }
-    window.updatePayments = updatePayments;
-
-  </script>
 </body>
 </html>
